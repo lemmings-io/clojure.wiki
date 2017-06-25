@@ -1,4 +1,3 @@
-# Troubleshooting
 ![Lemmings IO Troubleshooting](https://cdn-images-1.medium.com/max/1600/1*vHfAG0SgFLRDOJ765GSSfw.png)
 
 ## Vagrant on Windows

@@ -6,7 +6,7 @@ To get the distance between two locations (in latitude and longitude) you can us
 
 Fortunately there already exists a [Clojure library](https://github.com/ThomasMeier/haversine) that does this for us: [haversine](https://github.com/ThomasMeier/haversine).
 
-To use the library add `[haversine "0.1.1"] to the `:dependencies` of your `project.clj` file. Then you start your server or repl again to fetch the new dependency.
+To use the library add `[haversine "0.1.1"]` to the `:dependencies` of your `project.clj` file. Then you start your server or repl again to fetch the new dependency.
 
 Now you can require the library in your code by adding it to your namespace macro at the top of your file or by executing this in your repl.
 

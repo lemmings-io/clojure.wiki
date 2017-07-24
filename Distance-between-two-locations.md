@@ -24,20 +24,42 @@ Here is an example of calculating the distance from Museumsquartier to Burggarte
 (haversine/haversine mq bg); 0.6643769594161104 (kilometers)
 ````
 
-Now let's say you are building a game with thousands of treasure chests and your player owns a treasure chest detection device which reveals all treasure chests within 1km of the player's location. One way to figure out which treasure chests the player can detect would be to compute all the distances between the player and the treasure chests.
+Now let's say you are building a game with millions of treasure chests and your player owns a treasure chest detection device which reveals all treasure chests within 1km of the player's location. One way to figure out which treasure chests the player can detect would be to compute all the distances between the player and the treasure chests.
 
 ```clojure
-; thousands of treasure chests represented by lat/long 
+; millions of treasure chests represented by lat/long 
 (def treasure-chests [{:latitude 48.2033369 :longitude 16.3564279}, {:latitude 48.2048528 :longitude 16.3650968}, …])
 ; the current location of our player (Museumsquartier)
 (def player-location {:latitude 48.2033369 :longitude 16.3564279})
 
-; a predicate function that tells us if a treasure chest is within 1km of our player
+; a helper function that tells us if a treasure chest is within 1km of our player
 (defn detectable? [player-location treasure-chest]
-  (<= (haversine/haversine player-location treasure-chest) 1.0)
+  (<= (haversine/haversine player-location treasure-chest) 1.0))
 
 ; go through all treasure-chests and select all that are within 1km (detectable)
 (filter (partial detectable? player-location) treasure-chests)
+```
+
+## Optimization for calculating a lot of distances
+
+Depending on how your game is designed it might be quite common to check which of the treasure chests a player can detect in a given moment (or rather location). You might want to compute this for all players over and over again as their locations change over time.
+
+Another way to think about this is to define a range of 1km within the player (`detection-range`) and to check which treasure chests are within that range. This way you don't have to calculate all the distances between the player and the treasure chest. Instead you use simple comparisons to figure out if a given treasure chest is within the `detection-range` or not.
+
+```clojure
+(def detection-range
+  (haversine/neighborhood
+    (assoc mq :distance-from 1)))
+
+(defn in-range? [detection-range treasure-chest]
+  (and
+    (<= (:latitude  location) (:maxlatitude  detection-range))
+    (<= (:longitude location) (:maxlongitude detection-range))
+    (>= (:latitude  location) (:minlatitude  detection-range))
+    (>= (:longitude location) (:minlongitude detection-range))))
+
+(filter (partial in-range? detection-range) treasure-chests)
+
 ```
 
 ## Further reading

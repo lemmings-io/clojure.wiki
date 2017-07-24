@@ -24,7 +24,9 @@ Here is an example of calculating the distance from Museumsquartier to Burggarte
 (haversine/haversine mq bg); 0.6643769594161104 (kilometers)
 ````
 
-Now let's say you are building a game with millions of treasure chests and your player owns a treasure chest detection device which reveals all treasure chests within 1km of the player's location. One way to figure out which treasure chests the player can detect would be to compute all the distances between the player and the treasure chests.
+Now let's say you are building a game with millions of treasure chests and your player owns a treasure chest detection device which reveals all treasure chests within 1km of the player's location.
+
+One way to figure out which treasure chests the player can detect would be to compute all the distances between the player and the treasure chests.
 
 ```clojure
 ; millions of treasure chests represented by lat/long 

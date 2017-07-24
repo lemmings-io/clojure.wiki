@@ -38,7 +38,8 @@ One way to figure out which treasure chests the player can detect would be to co
 (defn detectable? [player-location treasure-chest]
   (<= (haversine/haversine player-location treasure-chest) 1.0))
 
-; go through all treasure-chests and select all that are within 1km (detectable)
+; go through all treasure-chests and select all that are within 1km of the player (detectable)
+; by calculating all the distances and comparing whether they are are <= 1km
 (filter (partial detectable? player-location) treasure-chests)
 ```
 
@@ -53,10 +54,12 @@ Another way to think about this is to define a range of 1km within the player (`
 This way you don't have to calculate all the distances between the player and the treasure chest. Instead you use simple comparisons to figure out if a given treasure chest is within the `detection-range` or not.
 
 ```clojure
+; calculating and defining the detection range (1km distance from our player)
 (def detection-range
   (haversine/neighborhood
-    (assoc mq :distance-from 1)))
+    (assoc player-location :distance-from 1)))
 
+; a helper function that tells us if a treasure chest is within a given detection range
 (defn in-range? [detection-range treasure-chest]
   (and
     (<= (:latitude  location) (:maxlatitude  detection-range))
@@ -64,6 +67,8 @@ This way you don't have to calculate all the distances between the player and th
     (>= (:latitude  location) (:minlatitude  detection-range))
     (>= (:longitude location) (:minlongitude detection-range))))
 
+; go through all treasure-chests and select all that are within 1km of the player (detectable)
+; this time using the detection range instead of calculating the distances
 (filter (partial in-range? detection-range) treasure-chests)
 
 ```

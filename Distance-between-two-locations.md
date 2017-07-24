@@ -28,3 +28,4 @@ Here is an example of calculating the distance from Museumsquartier to Burggarte
 
 https://en.wikipedia.org/wiki/Haversine_formula
 http://janmatuschek.de/LatitudeLongitudeBoundingCoordinates
+https://en.wikipedia.org/wiki/Minimum_bounding_rectangle

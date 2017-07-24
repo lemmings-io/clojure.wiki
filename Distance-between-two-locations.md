@@ -47,11 +47,9 @@ One way to figure out which treasure chests the player can detect would be to co
 
 Depending on how your game is designed it might be quite common to check which of the treasure chests a player can detect in a given moment (or rather location).
 
-You might want to compute this for all players over and over again as their locations change over time.
+You might want to compute this for all players over and over again as their locations change over time. Another way to think about this is to define a range (bounding box) of 1km around the player (`detection-range`) and to check which treasure chests are within that range.
 
-Another way to think about this is to define a range of 1km within the player (`detection-range`) and to check which treasure chests are within that range.
-
-This way you don't have to calculate all the distances between the player and the treasure chest. Instead you use simple comparisons to figure out if a given treasure chest is within the `detection-range` or not.
+This way you don't have to calculate all the distances between the player and all the treasure chests. Instead you can use simple comparisons to figure out if a given treasure chest is within the `detection-range` or not.
 
 ```clojure
 ; calculating and defining the detection range (1km distance from our player)

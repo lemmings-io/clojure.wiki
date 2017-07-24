@@ -23,3 +23,8 @@ Here is an example of calculating the distance from Museumsquartier to Burggarte
 
 (haversine/haversine mq bg); 0.6643769594161104 (kilometers)
 ````
+
+## Further reading
+
+https://en.wikipedia.org/wiki/Haversine_formula
+http://janmatuschek.de/LatitudeLongitudeBoundingCoordinates

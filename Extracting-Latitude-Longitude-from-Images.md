@@ -10,6 +10,7 @@ Add `[io.joshmiller/exif-processor "0.2.0"]` to your `:dependencies` in `project
 
 (def numbers-pattern #"[0-9]+[.]?[0-9]*")
 
+; turns coordinate information represented as string "50° 49' 8.59" into numbers for degrees, minutes and seconds (50 49 8.59)
 (defn parse-coordinate [s]
   (map edn/read-string (re-seq numbers-pattern s)))
 

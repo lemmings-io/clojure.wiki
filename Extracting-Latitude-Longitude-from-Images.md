@@ -49,5 +49,7 @@ Now we just need to convert our coordinates to decimal form.
 ## Further reading
 
 https://en.wikipedia.org/wiki/Exif
+
 https://github.com/drewnoakes/metadata-extractor-images/wiki (sample images)
+
 https://github.com/drewnoakes/metadata-extractor/wiki/SampleOutput (sample output)

@@ -74,5 +74,7 @@ This way you don't have to calculate all the distances between the player and al
 ## Further reading
 
 https://en.wikipedia.org/wiki/Haversine_formula
+
 http://janmatuschek.de/LatitudeLongitudeBoundingCoordinates
+
 https://en.wikipedia.org/wiki/Minimum_bounding_rectangle

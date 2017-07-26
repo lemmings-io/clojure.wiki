@@ -2,7 +2,7 @@
 
 Nowadays images from photo cameras including those smart phones often come with a lot of useful metadata.
 
-Fortunately there already exists a Java library called [metadata-extractor](https://github.com/drewnoakes/metadata-extractor) and a Clojure wrapper for it called [exif-processor](https://github.com/joshuamiller/exif-processor) that we can use to extract this information.
+Fortunately there already exists an extensive and [widely used](https://github.com/drewnoakes/metadata-extractor/wiki/UsedBy) Java library called [metadata-extractor](https://github.com/drewnoakes/metadata-extractor) and a Clojure wrapper for it called [exif-processor](https://github.com/joshuamiller/exif-processor) that we can use to extract this information.
 
 Add `[io.joshmiller/exif-processor "0.2.0"]` to your `:dependencies` in `project.clj`.
 
@@ -35,3 +35,9 @@ Add `[io.joshmiller/exif-processor "0.2.0"]` to your `:dependencies` in `project
 {:latitude  (apply dms-to-decimal (first  latlng))
  :longitude (apply dms-to-decimal (second latlng))}
 ```
+
+## Further reading
+
+https://en.wikipedia.org/wiki/Exif
+https://github.com/drewnoakes/metadata-extractor-images/wiki (sample images)
+https://github.com/drewnoakes/metadata-extractor/wiki/SampleOutput (sample output)

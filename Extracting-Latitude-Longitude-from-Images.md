@@ -6,12 +6,18 @@ Fortunately there already exists an extensive and [widely used](https://github.c
 
 Add `[io.joshmiller/exif-processor "0.2.0"]` to your `:dependencies` in `project.clj`.
 
+First we require `exif-processor.core` and `clojure.edn` on the top of our file as we will be using them later
+
 ```clojure
 (ns exifdemo.core
   (:require [haversine.core      :as haversine]
             [exif-processor.core :as exif]
             [clojure.edn         :as edn]))
+```
 
+The geolocation information we get from the library is in a format that looks like this "50° 49' 8.59" which represents coordinates as a string of degrees, minutes and seconds. Since we want to convert them to decimal degrees later we can use a regular expression to extract the numbers from the string and use `edn` to parse the numbers we've extracted.
+
+```clojure
 ; a regular expression pattern that we can use to extract numbers from a string
 (def numbers-pattern #"[0-9]+[.]?[0-9]*")
 
@@ -25,7 +31,11 @@ Add `[io.joshmiller/exif-processor "0.2.0"]` to your `:dependencies` in `project
       latitude  (parse-coordinate (get metadata "GPS Latitude"))
       longitude (parse-coordinate (get metadata "GPS Longitude"))]
   (def latlng [latitude longitude]))
+```
 
+Now we just need to convert our coordinates to decimal form.
+
+```clojure
 ; helper function to convert degrees, minutes and seconds to decimal coordinates
 (defn dms-to-decimal [degrees minutes seconds]
   (+ degrees

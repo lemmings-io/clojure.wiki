@@ -15,7 +15,7 @@ First we require `exif-processor.core` and `clojure.edn` on the top of our file 
             [clojure.edn         :as edn]))
 ```
 
-The geolocation information we get from the library is in a format that looks like this "50° 49' 8.59" which represents coordinates as a string of degrees, minutes and seconds. Since we want to convert them to decimal degrees later we can use a regular expression to extract the numbers from the string and use `edn` to parse the numbers we've extracted.
+The geolocation information we get from the library is in a format that looks like this `50° 49' 8.59"` which represents coordinates as a string of degrees, minutes and seconds. Since we want to convert them to decimal degrees later we can use a regular expression to extract the numbers from the string and use `edn` to parse the numbers we've extracted.
 
 ```clojure
 ; a regular expression pattern that we can use to extract numbers from a string

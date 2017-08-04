@@ -1,6 +1,6 @@
 # Extracting Latitude/Longitude from Images
 
-Nowadays images from photo cameras including those smart phones often come with a lot of useful metadata.
+Nowadays images from photo cameras including those in smart phones often come with a lot of useful metadata.
 
 Fortunately there already exists an extensive and [widely used](https://github.com/drewnoakes/metadata-extractor/wiki/UsedBy) Java library called [metadata-extractor](https://github.com/drewnoakes/metadata-extractor) and a Clojure wrapper for it called [exif-processor](https://github.com/joshuamiller/exif-processor) that we can use to extract this information.
 
